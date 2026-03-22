@@ -1,0 +1,27 @@
+{
+  "Comment": "A description of my state machine",
+  "StartAt": "CreateUser",
+  "States": {
+    "CreateUser": {
+      "Type": "Task",
+      "Arguments": {
+        "UserName": "{% $states.input.username %}"
+      },
+      "Resource": "arn:aws:states:::aws-sdk:iam:createUser",
+      "Next": "Êxito",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "Falha"
+        }
+      ]
+    },
+    "Falha": {
+      "Type": "Fail"
+    },
+    "Êxito": {
+      "Type": "Succeed"
+    }
+  },
+  "QueryLanguage": "JSONata"
+}
